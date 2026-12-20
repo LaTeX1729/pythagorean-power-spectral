@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Power spectral numbers whose spectral sum is a perfect square.
 // For each c <= CMAX and each index k <= KMAX with k | c^2 - 1, put n = (c^2-1)/k,
 // compute the spectral basis of Z_n, and report n when

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Checks for the two-prime-factor case n = c^2 - 1.
 from sympy import factorint, integer_nthroot, isprime, perfect_power
 from math import gcd

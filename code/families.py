@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Classify the output of ./search into the three Pell families and emit a LaTeX table.
 import sys
 from sympy import factorint

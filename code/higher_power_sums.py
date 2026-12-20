@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Power spectral numbers whose spectral sum k*n + 1 is a perfect power c^z with z >= 3.
 # For each prime z >= 3 and each c with c^z <= LIMIT, and each index k <= KMAX dividing c^z - 1,
 # test n = (c^z - 1)/k.

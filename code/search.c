@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Search for Pythagorean triples (a,b,c), primitive or not, such that
 // a^2 and b^2 are complementary idempotents modulo n = c^2 - 1,
 // i.e. (c^2 - 1) | (a*b)^2.   Usage: ./search N   (all c <= N, N <= 2e9)
