@@ -19,11 +19,15 @@
       `plus_case`, `minus_case`      the three cases in the proof of Theorem 4.2
     * `family_I`, `family_II`,
       `family_III`                   Theorem 5.1: the three families satisfy (c^2-1) | (ab)^2
+    * `consecutive_squares`          Lemma 6.1(a); Lemma 6.1(b) is `plus_complementary`/`minus_complementary`
+    * `basis2400`, `basis9408`,
+      `basis4704`                    the three numbers of Theorem 6.4, by evaluation
 
   WHAT IS NOT FORMALIZED HERE
     * the definition of the spectral basis through prime factorization, and its uniqueness (CRT);
     * Lemma 3.1 (if c^2 - 1 has two prime factors then c is even or c = 2^(s+1) +- 1);
     * Theorem 4.4 (it cites Darmon-Merel and Gyory) and Lemma 4.1(b),(c) for exponents above 2;
+    * the case analysis in the proof of Theorem 6.4 (three prime factors);
     * infinitude of the families (Pell equations) and the computational statements.
   With Mathlib these would be stated using `Nat.primeFactors` and `ZMod`.
 -/
@@ -366,5 +370,32 @@ theorem family_examples :
     (209 * 209 + 120 * 120 = 241 * 241 ∧ (209 * 120) * (209 * 120) % (241 * 241 - 1) = 0) ∧
     (451 * 451 + 780 * 780 = 901 * 901 ∧ (451 * 780) * (451 * 780) % (901 * 901 - 1) = 0) := by
   decide
+
+/-! ## Section 6: three prime factors -/
+
+/-- Lemma 6.1(a): consecutive squares are complementary modulo `2t(t+1)`. -/
+theorem consecutive_squares (t : Nat) :
+    Complementary (2 * t * (t+1)) (t * t) ((t+1) * (t+1)) := by
+  refine ⟨by grind, ?_⟩
+  rcases Nat.mod_two_eq_zero_or_one t with h0 | h1
+  · obtain ⟨m, rfl⟩ : ∃ m, t = 2 * m := ⟨t / 2, by omega⟩
+    exact ⟨m * (2*m+1), by grind⟩
+  · obtain ⟨m, rfl⟩ : ∃ m, t = 2 * m + 1 := ⟨t / 2, by omega⟩
+    exact ⟨(2*m+1) * (m+1), by grind⟩
+
+/-- The spectral basis of `2400 = 32 * 3 * 25` is `{15^2, 40^2, 24^2}`, with sum `49^2`. -/
+theorem basis2400 :
+    (225 % 32 = 1 ∧ 225 % 75 = 0) ∧ (1600 % 3 = 1 ∧ 1600 % 800 = 0) ∧ (576 % 25 = 1 ∧ 576 % 96 = 0) ∧
+    225 = 15 * 15 ∧ 1600 = 40 * 40 ∧ 576 = 24 * 24 ∧ 225 + 1600 + 576 = 2400 + 1 := by decide
+
+/-- The spectral basis of `9408 = 64 * 3 * 49` is `{63^2, 56^2, 48^2}`, with sum `97^2`. -/
+theorem basis9408 :
+    (3969 % 64 = 1 ∧ 3969 % 147 = 0) ∧ (3136 % 3 = 1 ∧ 3136 % 3136 = 0) ∧ (2304 % 49 = 1 ∧ 2304 % 192 = 0) ∧
+    3969 = 63 * 63 ∧ 3136 = 56 * 56 ∧ 2304 = 48 * 48 ∧ 3969 + 3136 + 2304 = 9408 + 1 := by decide
+
+/-- The spectral basis of `4704 = 32 * 3 * 49` is the same set, and the sum is `2 * 4704 + 1 = 97^2`. -/
+theorem basis4704 :
+    (3969 % 32 = 1 ∧ 3969 % 147 = 0) ∧ (3136 % 3 = 1 ∧ 3136 % 1568 = 0) ∧ (2304 % 49 = 1 ∧ 2304 % 96 = 0) ∧
+    3969 + 3136 + 2304 = 2 * 4704 + 1 ∧ 2 * 4704 + 1 = 97 * 97 := by decide
 
 end SpectralSquare

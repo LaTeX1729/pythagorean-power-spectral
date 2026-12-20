@@ -39,7 +39,9 @@ $24$ and $288$ are the only two-factor \emph{power spectral} numbers (basis elem
 any exponent) with $n+1$ a square; here one case requires a theorem of Darmon--Merel and Gy\H{o}ry.
 If ``spectral basis'' is weakened to ``pair of complementary idempotents'', there are infinitely many
 Pythagorean triples, in three families governed by the Pell equations $x^2-2y^2=-1$ and $x^2-3y^2=1$;
-a search finds no others with $c\le 10^9$. We also report searches for spectral sums that are squares
+a search finds no others with $c\le 10^9$. For three prime factors we prove, again by elementary means, that
+$2400$, $4704$ and $9408$ are the only numbers whose spectral basis consists of squares with a square sum.
+We also report searches for spectral sums that are squares
 (any number of prime factors, any index) and higher powers, and describe the accompanying Lean~4 file.
 \end{abstract}
 
@@ -69,6 +71,8 @@ spectral basis of $\Z_{c^2-1}$ only for $(3,4,5)$ and $(8,15,17)$. The proof is 
 only for $n=24$ and $n=288$. Odd $c$ is elementary; even $c$ uses \cite{DM,G}.
 \item \textbf{Three Pell families} (Section~\ref{sec:families}) of Pythagorean triples with
 $a^2,b^2$ complementary idempotents modulo $c^2-1$; these are all such triples with $c\le 10^9$.
+\item \textbf{Theorem~\ref{thm:three}.} If $n$ has three prime factors, its spectral basis consists of squares
+and its spectral sum is a square, then $n\in\{2400,4704,9408\}$. The proof is elementary.
 \item \textbf{Searches} (Section~\ref{sec:search}). Among all $n$ of index at most $8$ with spectral sum a square
 $c^2$, $c\le 10^7$, the power spectral ones are exactly $24, 288, 2400, 4704, 9408$, the five listed in \cite{K2}.
 No power spectral $n$ of index at most $6$ has spectral sum a perfect power $c^z\le 10^{18}$ with $z\ge 3$.
@@ -356,6 +360,209 @@ $a$ & $b$ & $c$ & family & $n=c^2-1$\\
 \end{longtable}
 }
 
+\section{Three prime factors}\label{sec:three}
+
+The numbers $2400$, $4704$ and $9408$ of \cite{K2} have three prime factors, and their spectral bases consist of
+squares whose sum is a square. This section proves that there are no others. The argument is again elementary;
+it reduces the problem to pairs of \emph{consecutive} exponents $j,j+1$ for which $2^j\pm1$ and $2^{j+1}\pm 1$
+are both prime powers.
+
+Throughout, $n$ has exactly three distinct prime factors, so $\idx(n)\in\{1,2\}$ and the spectral sum is
+$n+1$ or $2n+1$.
+
+\begin{lemma}[Two coarse idempotent pairs]\label{lem:coarse}
+Let $t$ be even, $\varepsilon=\pm1$, $R=t+\varepsilon$ and $c=2t+\varepsilon$.
+\begin{enumerate}
+\item[\textup{(a)}] Modulo $2tR=(c^2-1)/2$, the consecutive squares $t^2$ and $R^2$ are complementary idempotents:
+$t^2+R^2=2tR+1$, with $t^2\equiv 1\pmod R$, $t^2\equiv 0\pmod{2t}$.
+\item[\textup{(b)}] If $4\mid t$, then modulo $4tR=c^2-1$ the numbers $t^2$ and $E=R(3R-2\varepsilon)$ are
+complementary idempotents: $t^2+E=c^2$, with $t^2\equiv 1\pmod R$, $t^2\equiv 0\pmod{4t}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$t\equiv-\varepsilon\pmod R$ gives $t^2\equiv 1\pmod R$. Also $2t\mid t^2$ as $t$ is even, and $4t\mid t^2$ if
+$4\mid t$. The sums are $t^2+(t+\varepsilon)^2=2t(t+\varepsilon)+1$ and
+$c^2-t^2=(c-t)(c+t)=R(3R-2\varepsilon)$. Apply Lemma~\ref{lem:idem}.
+\end{proof}
+
+\begin{lemma}[Shapes]\label{lem:shape3}
+Let $n$ have exactly three prime factors and let $\idx\cdot n+1=c^2$ with $\idx\in\{1,2\}$.
+\begin{enumerate}
+\item[\textup{(C)}] If $c$ is even, then $\idx=1$ and one of $c-1,c+1$ is a prime power while the other is a product
+of two coprime prime powers; all are odd.
+\item[] If $c$ is odd, let $t$ be the even one of $\frac{c-1}2,\frac{c+1}2$, let $R$ be the odd one, and
+$\varepsilon=R-t$. Then $n=\frac{4}{\idx}\,tR$, $c=2t+\varepsilon$, and exactly one of the following holds:
+\item[\textup{(A)}] $t=2^s$ and $R=PR'$ with $P,R'>1$ coprime odd prime powers;
+\item[\textup{(B)}] $t=2^sP$ with $P>1$ an odd prime power, and $R=q^\gamma$ is an odd prime power.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $c$ is even then $c^2-1$ is odd, so $\idx=1$, and $c\pm1$ are coprime. If $c$ is odd,
+$c^2-1=4tR$ with $t,R$ consecutive, hence coprime. Here $R>1$, since $R=1$ forces $t=2$ and $n\in\{4,8\}$.
+The two odd prime powers of $n$ are divided between $R$ and the odd part of $t$, and $R$ gets at least one.
+\end{proof}
+
+\begin{lemma}[Consecutive exponents]\label{lem:consec}
+Let $j\ge 1$.
+\begin{enumerate}
+\item[\textup{(a)}] If $2^j+1$ and $2^{j+1}+1$ are both prime powers, then $j\in\{1,2,3\}$:
+the pairs are $(3,5)$, $(5,9)$, $(9,17)$.
+\item[\textup{(b)}] If $2^j-1>1$ and $2^{j+1}-1$ are both prime powers, then $j=2$: the pair is $(3,7)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $2^i+1$ is a prime, then $i$ is a power of $2$ (an odd factor $d>1$ of $i$ gives the proper divisor
+$2^{i/d}+1$). If $2^i+1=u^k$ with $k\ge 2$, then $i=3$ by Lemma~\ref{lem:pow2}(a),(b). So $j$ and $j+1$ both lie
+in $\{1,2,3,4,8,16,\dots\}$, which leaves $j\in\{1,2,3\}$.
+(b) By Lemma~\ref{lem:pow2}(c), $2^i-1$ is never a proper power for $i\geq 2$, so both numbers are primes, and then
+$j$ and $j+1$ are both prime.
+\end{proof}
+
+\begin{theorem}[Three prime factors]\label{thm:three}
+Let $n$ have exactly three distinct prime factors. Suppose every element of the spectral basis of $\Z_n$ is a
+perfect square and the spectral sum $\idx(n)\,n+1$ is a perfect square $c^2$. Then $n$ is one of
+\begin{center}
+\begin{tabular}{rrrll}
+\toprule
+$n$ & $\idx$ & $c$ & shape & spectral basis\\
+\midrule
+$2400=2^5\cdot 3\cdot 5^2$ & $1$ & $49$ & $4\cdot 24\cdot 25$ & $24^2,\ 15^2,\ 40^2$\\
+$9408=2^6\cdot 3\cdot 7^2$ & $1$ & $97$ & $4\cdot 48\cdot 49$ & $48^2,\ 63^2,\ 56^2$\\
+$4704=2^5\cdot 3\cdot 7^2$ & $2$ & $97$ & $2\cdot 48\cdot 49$ & $48^2,\ 63^2,\ 56^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+We use repeatedly: \emph{if $xy$ is a square and $\gcd(x,y)=1$ then $x$ and $y$ are squares.}
+
+\medskip\noindent\textbf{Index 1, $c$ even (shape C).}
+Say $c\mp1=P_1$ is the prime power, a power of the prime $\pi$. By Proposition~\ref{prop:bases}(E) and the
+remark after it, the basis element attached to $P_1$ is $\frac c2(c\pm 1)$, and the other two elements $s_2,s_3$
+sum to $\frac c2\,P_1$. Since $\gcd(\frac c2,c\pm1)=1$, the first being a square gives $c\pm 1=h^2$ and
+$\frac c2=g^2$. Write $s_2=P_1u$, $s_3=P_1v$, so $u+v=g^2$. If $\pi$ divided both $u$ and $v$ it would divide
+$g^2=\frac c2$, which is coprime to $P_1$. So one of $P_1u$, $P_1v$ is a square with coprime factors, and $P_1$ is
+a square. Then $c-1$ and $c+1$ are both squares, which is impossible.
+
+\medskip\noindent\textbf{Index 1, shape A.} For $s\ge 2$, Lemma~\ref{lem:coarse}(b) shows that the basis
+element attached to $2^{s+2}$ is $E=R(3R-2\varepsilon)$, with $\gcd(R,3R-2\varepsilon)=1$. If $E$ is a square,
+so is $R=2^s+\varepsilon$, hence $R=9$ by Lemma~\ref{lem:pow2}; but $R$ has two prime factors. For $s=1$, $t=2$ and
+$R\in\{1,3\}$ is not of shape A.
+
+\medskip\noindent\textbf{Index 1, shape B, $s\ge 2$.} By Lemma~\ref{lem:coarse}(b) the element attached to $R$ is
+$t^2$, and the other two, $s_2$ (attached to $2^{s+2}$) and $s_P$, satisfy $s_2+s_P=R(3R-2\varepsilon)$. Both are
+divisible by $R=q^\gamma$; write $s_2=Ru$, $s_P=Rv$, so $u+v=3R-2\varepsilon$. If $q$ divided both $u$ and $v$ it
+would divide $2$. Hence one of $Ru,Rv$ is a square with coprime factors and $R=\rho^2$ is a square.
+If $\varepsilon=-1$ then $t=\rho^2+1\equiv 2\pmod 4$, contradicting $4\mid t$. So $\varepsilon=+1$ and
+\[
+  2^sP=t=(\rho-1)(\rho+1),\qquad \rho=q^{\gamma/2}\ \text{odd}.
+\]
+Put $\rho-1=2A$, $\rho+1=2(A+1)$. Then $A(A+1)=2^{s-2}P$ with coprime factors, and $P>1$ excludes $A=1$, so
+$\{A,A+1\}=\{2^{s-2},P\}$ with $s\ge 3$. Therefore, with $j=s-2$,
+\[
+  P=2^{j}+1,\ \ \rho=2^{j+1}+1\qquad\text{or}\qquad P=2^{j}-1,\ \ \rho=2^{j+1}-1 ,
+\]
+and both are prime powers. By Lemma~\ref{lem:consec}, $(P,\rho)\in\{(3,5),(5,9),(9,17),(3,7)\}$, i.e.
+$t=\rho^2-1\in\{24,80,288,48\}$ and $n=4t(t+1)\in\{2400,\,25920,\,332928,\,9408\}$.
+Direct computation (Table~\ref{tab:cand}) leaves $2400$ and $9408$.
+
+\medskip\noindent\textbf{Index 1, shape B, $s=1$.} Here $t=2P$, $R=2P+\varepsilon$, $n=8PR$. The basis element
+attached to $R$ is $4P(3P+\varepsilon)$: it is divisible by $8P$, and since $2P\equiv-\varepsilon\pmod R$ it is
+$\equiv 1\pmod R$. If it is a square then, as $\gcd(P,3P+\varepsilon)=1$, we get $P=a^2$ and
+$3a^2+\varepsilon=b^2$. For $\varepsilon=-1$ this fails modulo $3$. Let $\varepsilon=+1$, so $b^2=3a^2+1$ and
+$R=2a^2+1$ is a prime power, where $a>1$ is an odd prime power.
+\begin{itemize}
+\item $3\nmid a$: otherwise $a=3^i$ and $(b-1)(b+1)=3^{2i+1}$ with coprime factors forces $b=2$, $i=0$.
+\item Hence $3\mid 2a^2+1$, so $R=3^\gamma$.
+\item $\gamma$ is odd: if $R=r^2$ then $(r-1)(r+1)=2a^2\equiv 2\pmod 4$, but the left side is divisible by $8$.
+\item $\gamma\ne 1$ since $a>1$. So $\gamma\ge 3$; put $k=(\gamma+1)/2\ge 2$ and $w=3^k$. Then
+$2b^2=6a^2+2=3R-1=w^2-1$, so $\frac{w-1}2\cdot\frac{w+1}2=2(b/2)^2$ with coprime consecutive factors: one is a
+square and the other twice a square. If $\frac{w-1}{2}=2y^2$ then $3^k=4y^2+1$ forces $k$ even and then
+$(3^{k/2}-2y)(3^{k/2}+2y)=1$, impossible. If $\frac{w+1}2=2y^2$ then $3^k=(2y-1)(2y+1)$ with coprime factors forces
+$y=1$, $k=1$, contrary to $k\ge 2$.
+\end{itemize}
+So this case is empty.
+
+\medskip\noindent\textbf{Index 2, shape A.} Now $n=2tR=2^{s+1}PR'$ and the sum is $2n+1=c^2$. By
+Lemma~\ref{lem:coarse}(a) the element attached to $2^{s+1}$ is $R^2$, and the other two satisfy
+$s_P+s_{R'}=t^2+n=2^{s+1}\,W$ with $W=3\cdot 2^{s-1}+\varepsilon$. Write $s_P=2^{s+1}R'u$, $s_{R'}=2^{s+1}Pv$,
+so $R'u+Pv=W$, with $0<u<P$ and $0<v<R'$.
+
+If $s$ is even, $2R'u$ and $2Pv$ are squares, so $u,v$ are even while $W$ is odd. Hence $s$ is odd and $s\ge 3$,
+and $R'u=X^2$, $Pv=Y^2$ with $X^2+Y^2=W\equiv\varepsilon\pmod 4$. So $\varepsilon=+1$, and $3\mid 2^s+1=R$; let
+$P=3^\beta$.
+
+From $2R'u+2Pv=3PR'-1$ and $v\le R'-1$ we get $u>P/2$. If $\beta=1$ this gives $u=2$ and $X^2=2R'$ with $R'$ odd,
+impossible. If $\beta\ge 2$ then $3\mid s$; write $s=3s'$. Then $2^s+1=(2^{s'}+1)(4^{s'}-2^{s'}+1)$, the gcd of the
+factors is $3$, and the second factor is $\equiv 3\pmod 9$. Since $2^s+1=3^\beta r^\gamma$ has only one prime
+besides $3$, and the second factor exceeds $3$ unless $s'=1$ (where $R=9$), the prime $r$ divides the
+second factor and not the first: $2^{s'}+1$ is a power of $3$. By Lemma~\ref{lem:pow2}, $s'\in\{1,3\}$, so $s=9$
+and $n=2\cdot 2^9\cdot 513=525312$, whose basis is not made of squares (Table~\ref{tab:cand}).
+
+\medskip\noindent\textbf{Index 2, shape B.} Now $n=2tR=2^{s+1}PR$. By Lemma~\ref{lem:coarse}(a) the element
+attached to $R$ is $t^2$ and $s_2+s_P=R^2+n=R(3R-2\varepsilon)$. Exactly as in index $1$, $R=\rho^2$.
+
+If $4\mid t$ the same computation gives $t\in\{24,80,288,48\}$, so
+\[ n=2t(t+1)\in\{1200,\,12960,\,166464,\,4704\}, \]
+and Table~\ref{tab:cand} leaves $4704$.
+
+If $s=1$ then $t=2P$. For $\varepsilon=+1$, $\rho^2=2P+1$ gives $2P=(\rho-1)(\rho+1)\equiv 0\pmod 4$, impossible.
+For $\varepsilon=-1$, write $s_2=\rho^2u$, $s_P=\rho^2v$ with $u+v=3R+2=6P-1$. Both are less than $n=4P\rho^2$,
+so $u,v<4P$ and hence $u,v\ge 2P$. Also $u,v$ are squares, $u$ is odd (as $s_2\equiv 1\pmod 4$) and $P\mid u$
+(as $P\mid s_2$). The only odd multiple of $P$ in $[2P,4P)$ is $3P$, so $u=3P$ and $v=3P-1\equiv 2\pmod 3$ is
+not a square.
+\end{proof}
+
+\begin{table}[h]
+\caption{The candidates left by the proof of Theorem~\ref{thm:three}.}\label{tab:cand}
+\small
+\begin{tabular}{rlcl}
+\toprule
+$n$ & factorization & $\idx$ & spectral basis (modulus) \\
+\midrule
+$2400$ & $2^5\cdot 3\cdot 5^2$ & $1$ & $15^2\ (32)$,\ \ $40^2\ (3)$,\ \ $24^2\ (25)$\\
+$25920$ & $2^6\cdot 3^4\cdot 5$ & $2$ & $24705\ (64)$,\ \ $80^2\ (81)$,\ \ $144^2\ (5)$\\
+$332928$ & $2^7\cdot 3^2\cdot 17^2$ & $1$ & $255^2\ (128)$,\ \ $184960\ (9)$,\ \ $288^2\ (289)$\\
+$9408$ & $2^6\cdot 3\cdot 7^2$ & $1$ & $63^2\ (64)$,\ \ $56^2\ (3)$,\ \ $48^2\ (49)$\\
+\midrule
+$1200$ & $2^4\cdot 3\cdot 5^2$ & $1$ & $15^2\ (16)$,\ \ $20^2\ (3)$,\ \ $24^2\ (25)$\\
+$12960$ & $2^5\cdot 3^4\cdot 5$ & $2$ & $11745\ (32)$,\ \ $80^2\ (81)$,\ \ $7776\ (5)$\\
+$166464$ & $2^6\cdot 3^2\cdot 17^2$ & $1$ & $255^2\ (64)$,\ \ $136^2\ (9)$,\ \ $288^2\ (289)$\\
+$4704$ & $2^5\cdot 3\cdot 7^2$ & $2$ & $63^2\ (32)$,\ \ $56^2\ (3)$,\ \ $48^2\ (49)$\\
+\midrule
+$525312$ & $2^{10}\cdot 3^3\cdot 19$ & $2$ & $513^2\ (1024)$,\ \ $428032\ (27)$,\ \ $359424\ (19)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[What the three numbers have in common]
+All three come from shape B with $\varepsilon=+1$: $t=2^sP$, $t+1=\rho^2$, and the basis is
+\[
+  \bigl\{\,t^2,\ \rho^2x^2,\ \rho^2y^2\,\bigr\},\qquad x^2+y^2=3\rho^2-2,\qquad t^2+\rho^2(3\rho^2-2)=(2t+1)^2 .
+\]
+For $2400$: $t=24$, $\rho=5$, $73=3^2+8^2$. For $9408$ and $4704$: $t=48$, $\rho=7$, $145=9^2+8^2$.
+The pairs $(P,\rho)=(3,5)$ and $(3,7)$ are the Fermat pair $(2^1+1,2^2+1)$ and the Mersenne pair
+$(2^2-1,2^3-1)$; this is why the families $2^k\cdot 3\cdot F_i^2$ and $2^k\cdot 3\cdot M_p^2$ of \cite{K2}
+contribute only $F_1=5$ and $M_3=7$. The two further pairs $(5,9)$ and $(9,17)$ give $t=80$ and $t=288$, which
+fail. Note that $t=24$ and $t=288$ are the two-factor numbers of Theorem~\ref{thm:A}.
+\end{remark}
+
+\begin{remark}[Near misses]
+Two candidates have a basis of squares but a spectral sum that is not a square:
+$1200$ with $15^2+20^2+24^2=1201$, and $166464$ with $255^2+136^2+288^2=166465$.
+They are the halves of $2400$ and $332928$.
+\end{remark}
+
+\begin{remark}[Primes or perfect powers]
+Theorem~\ref{thm:three} assumes a basis of squares. For bases of primes or perfect powers with arbitrary
+exponents, shape A of index $1$ is excluded by the same argument, since $E=R(3R-2\varepsilon)$ is not prime and
+a perfect power $E$ forces $R=2^s+\varepsilon$ to be a perfect power, hence $R=9$. The other shapes would need
+results of the type used in Theorem~\ref{thm:B}. Computationally (Section~\ref{sec:search}) nothing new appears
+for $c\le 10^7$. Whether there are examples with four or more prime factors remains open; none exists with
+$c\le 10^7$.
+\end{remark}
+
 \section{Searches beyond two factors}\label{sec:search}
 
 For general $n$ the spectral sum is $\idx(n)\,n+1$. Two exhaustive searches were run; the programs are in the
@@ -398,7 +605,7 @@ perfect power with exponent at least $3$.
 The directory \texttt{lean} contains \texttt{SpectralSquare.lean}, a Lean~4 file that uses only the core library
 (no Mathlib). It compiles without errors and without \texttt{sorry} under Lean~4.36.0, and its theorems depend
 only on the standard axioms. It contains machine-checked proofs of:
-\begin{itemize}
+\begin{itemize}\sloppy
 \item Lemma~\ref{lem:idem} and the first part of Corollary~\ref{cor:crit}
   (\texttt{idem\_left}, \texttt{idem\_right}, \texttt{pythagorean\_criterion});
 \item Proposition~\ref{prop:bases}: the residues and the sum of the pairs $\{\T_{c-1},\T_c\}$
@@ -409,11 +616,13 @@ only on the standard axioms. It contains machine-checked proofs of:
 \item the three cases in the proof of Theorem~\ref{thm:A}
   (\texttt{even\_case\_impossible}, \texttt{plus\_case}, \texttt{minus\_case});
 \item the divisibility $(c^2-1)\mid(ab)^2$ for the families of Theorem~\ref{thm:families}
-  (\texttt{family\_I}, \texttt{family\_II}, \texttt{family\_III}).
+  (\texttt{family\_I}, \texttt{family\_II}, \texttt{family\_III});
+\item Lemma~\ref{lem:coarse} (\texttt{consecutive\_squares} and the \texttt{plus}/\texttt{minus} lemmas) and the
+  bases of $2400$, $9408$, $4704$ by evaluation.
 \end{itemize}
 Not formalized: the definition of the spectral basis through the prime factorization and its uniqueness,
-Lemma~\ref{lem:shape}, the parts of Theorem~\ref{thm:B} that go beyond squares, the infinitude of the families, and
-the computational statements. So the file verifies every computation and Diophantine step in the proof of
+Lemma~\ref{lem:shape}, the parts of Theorem~\ref{thm:B} that go beyond squares, the case analysis of
+Theorem~\ref{thm:three}, the infinitude of the families, and the computational statements. So the file verifies every computation and Diophantine step in the proof of
 Theorem~\ref{thm:A}, but not yet the theorem as a single statement about prime factorizations; that last step is
 best done with Mathlib (\texttt{Nat.primeFactors}, \texttt{ZMod}). No deep theorem is needed for it, which is
 the practical reason for avoiding Mih\u{a}ilescu's theorem here.

@@ -1,0 +1,18 @@
+(1) candidates from the proof
+ index 1, type B, n = 4t(t+1), t = 24, 80, 288, 48:
+n = 2400 = 2^5 * 3 * 5^2: index 1, sum 2401 = 49^2; basis 1600=40^2 [mod 3], 576=24^2 [mod 25], 225=15^2 [mod 32]
+n = 25920 = 2^6 * 3^4 * 5: index 2, sum 51841; basis 20736=144^2 [mod 5], 24705 (not a square) [mod 64], 6400=80^2 [mod 81]
+n = 332928 = 2^7 * 3^2 * 17^2: index 1, sum 332929 = 577^2; basis 184960 (not a square) [mod 9], 65025=255^2 [mod 128], 82944=288^2 [mod 289]
+n = 9408 = 2^6 * 3 * 7^2: index 1, sum 9409 = 97^2; basis 3136=56^2 [mod 3], 2304=48^2 [mod 49], 3969=63^2 [mod 64]
+ index 2, type B, n = 2t(t+1), t = 24, 80, 288, 48:
+n = 1200 = 2^4 * 3 * 5^2: index 1, sum 1201; basis 400=20^2 [mod 3], 225=15^2 [mod 16], 576=24^2 [mod 25]
+n = 12960 = 2^5 * 3^4 * 5: index 2, sum 25921 = 161^2; basis 7776 (not a square) [mod 5], 11745 (not a square) [mod 32], 6400=80^2 [mod 81]
+n = 166464 = 2^6 * 3^2 * 17^2: index 1, sum 166465; basis 18496=136^2 [mod 9], 65025=255^2 [mod 64], 82944=288^2 [mod 289]
+n = 4704 = 2^5 * 3 * 7^2: index 2, sum 9409 = 97^2; basis 3136=56^2 [mod 3], 3969=63^2 [mod 32], 2304=48^2 [mod 49]
+ index 2, type A, s = 9, n = 2 * 2^9 * (2^9+1):
+n = 525312 = 2^10 * 3^3 * 19: index 2, sum 1050625 = 1025^2; basis 359424 (not a square) [mod 19], 428032 (not a square) [mod 27], 263169=513^2 [mod 1024]
+(2) explicit elements verified on all three-factor n with c < 300000 (type A: 26, type B: 8350, type C: 19547 cases)
+(3) three-factor n with all-square basis and spectral sum c^2, c < 300000 :
+    (2400, 1, 49, [225, 576, 1600])
+    (9408, 1, 97, [2304, 3136, 3969])
+    (4704, 2, 97, [2304, 3136, 3969])
