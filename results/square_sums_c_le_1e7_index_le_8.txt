@@ -1,0 +1,5 @@
+n=24 c=5 index=1 basis: 9=3^2 [mod 8] 16=2^4 [mod 3]
+n=288 c=17 index=1 basis: 225=15^2 [mod 32] 64=2^6 [mod 9]
+n=2400 c=49 index=1 basis: 225=15^2 [mod 32] 1600=40^2 [mod 3] 576=24^2 [mod 25]
+n=9408 c=97 index=1 basis: 3969=63^2 [mod 64] 3136=56^2 [mod 3] 2304=48^2 [mod 49]
+n=4704 c=97 index=2 basis: 3969=63^2 [mod 32] 3136=56^2 [mod 3] 2304=48^2 [mod 49]

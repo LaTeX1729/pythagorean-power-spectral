@@ -1,0 +1,436 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{T}
+\DeclareMathOperator{\idx}{idx}
+
+\title[Spectral bases when $n+1$ is a square]{Spectral bases of $\Z_n$ when $n+1$ is a square:\\
+an elementary classification and three Pell families}
+\author{Notes prepared by Claude (Anthropic) for Walter A. Kehowski, PhD, Retd}
+\date{20 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+These notes revisit the main theorem of Kehowski's \emph{Power Spectral Pythagorean Numbers}
+\cite{K2}: the only Pythagorean triples $(a,b,c)$ for which $\{a^2,b^2\}$ is the spectral basis of
+$\Z_{c^2-1}$ are $(3,4,5)$ and $(8,15,17)$, that is, $n=24$ and $n=288$.
+We give a short proof that (i) does not assume the triple is primitive, and (ii) uses no result deeper than
+unique factorization; in particular Mih\u{a}ilescu's theorem is not needed. The proof rests on an explicit
+description of the spectral basis of every $n=c^2-1$ with two prime factors. The same description shows that
+$24$ and $288$ are the only two-factor \emph{power spectral} numbers (basis elements primes or perfect powers of
+any exponent) with $n+1$ a square; here one case requires a theorem of Darmon--Merel and Gy\H{o}ry.
+If ``spectral basis'' is weakened to ``pair of complementary idempotents'', there are infinitely many
+Pythagorean triples, in three families governed by the Pell equations $x^2-2y^2=-1$ and $x^2-3y^2=1$;
+a search finds no others with $c\le 10^9$. We also report searches for spectral sums that are squares
+(any number of prime factors, any index) and higher powers, and describe the accompanying Lean~4 file.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and summary}
+
+\subsection{Spectral basis}
+Let $n=p_1^{e_1}\cdots p_k^{e_k}$ with $k\ge 2$. The \emph{spectral basis} of $\Z_n$ is the set
+$\{s_1,\dots,s_k\}$ of integers $0<s_i<n$ determined by
+\[
+  s_i\equiv 1 \pmod{p_i^{e_i}},\qquad s_i\equiv 0 \pmod{p_j^{e_j}}\quad (j\ne i).
+\]
+The $s_i$ are pairwise orthogonal idempotents modulo $n$, and $s_1+\dots+s_k=\idx(n)\cdot n+1$ for an integer
+$1\le \idx(n)\le k-1$, the \emph{index} \cite{K1}. When $k=2$ the index is $1$, so the \emph{spectral sum} is $n+1$.
+Following \cite{K1,K2} (with the definition as corrected by the author), $n$ is \emph{power spectral} if every
+element of its spectral basis is a prime or a perfect power $x^m$, $m\ge 2$.
+
+\subsection{Results}
+\begin{enumerate}
+\item \textbf{Explicit bases} (Proposition~\ref{prop:bases}). If $n=c^2-1$ has exactly two prime factors, then
+either $c$ is even and the spectral basis is the pair of consecutive triangular numbers
+$\{\T_{c-1},\T_c\}$, or $c=2^{s+1}\pm 1$ and, for $s\ge 2$, the basis is $\{4^s,\;c^2-4^s\}$.
+\item \textbf{Theorem~\ref{thm:A}.} For \emph{any} Pythagorean triple, primitive or not, $\{a^2,b^2\}$ is the
+spectral basis of $\Z_{c^2-1}$ only for $(3,4,5)$ and $(8,15,17)$. The proof is elementary.
+\item \textbf{Theorem~\ref{thm:B}.} If $n$ has two prime factors and $n+1$ is a square, then $n$ is power spectral
+only for $n=24$ and $n=288$. Odd $c$ is elementary; even $c$ uses \cite{DM,G}.
+\item \textbf{Three Pell families} (Section~\ref{sec:families}) of Pythagorean triples with
+$a^2,b^2$ complementary idempotents modulo $c^2-1$; these are all such triples with $c\le 10^9$.
+\item \textbf{Searches} (Section~\ref{sec:search}). Among all $n$ of index at most $8$ with spectral sum a square
+$c^2$, $c\le 10^7$, the power spectral ones are exactly $24, 288, 2400, 4704, 9408$, the five listed in \cite{K2}.
+No power spectral $n$ of index at most $6$ has spectral sum a perfect power $c^z\le 10^{18}$ with $z\ge 3$.
+\end{enumerate}
+
+\section{Idempotents and Pythagorean triples}
+
+\begin{lemma}\label{lem:idem}
+Let $x,y,n$ be positive integers with $x+y=n+1$. Then $x$ is idempotent modulo $n$ if and only if
+$n\mid xy$, if and only if $y$ is idempotent modulo $n$. In that case $x$ and $y$ are complementary:
+$x+y\equiv 1$ and $xy\equiv 0 \pmod n$.
+\end{lemma}
+\begin{proof}
+Since $y\equiv 1-x \pmod n$ we have $xy\equiv x-x^2 \pmod n$, and symmetrically $xy\equiv y-y^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:crit}
+Let $a^2+b^2=c^2$ with $a,b>0$ and put $n=c^2-1$. Then $a^2$ and $b^2$ are complementary idempotents modulo $n$
+if and only if
+\begin{equation}\label{eq:crit}
+  (c-1)(c+1)\;\big|\;(ab)^2 .
+\end{equation}
+If moreover $n$ has exactly two distinct prime factors, then \eqref{eq:crit} holds if and only if
+$\{a^2,b^2\}$ is the spectral basis of $\Z_n$.
+\end{corollary}
+\begin{proof}
+The first statement is Lemma~\ref{lem:idem} with $x=a^2$, $y=b^2$. If $n=p^\alpha q^\beta$, the idempotents of
+$\Z_n$ are $0,1,s_1,s_2$. Now $0<a^2<n$, so $a^2\not\equiv 0$; and $a^2\equiv 1$ would force $a=1$ and
+$b^2=c^2-1$, which is impossible for $c>1$. Hence $a^2\in\{s_1,s_2\}$ and $b^2=n+1-a^2$ is the other one.
+\end{proof}
+
+We call a Pythagorean triple satisfying \eqref{eq:crit} an \emph{idempotent triple}. It is a
+\emph{spectral triple} when in addition $c^2-1$ has exactly two prime factors.
+
+\section{The spectral basis of \texorpdfstring{$c^2-1$}{c^2-1} with two prime factors}
+
+\begin{lemma}\label{lem:shape}
+Let $c\ge 2$ and suppose $n=c^2-1$ has exactly two distinct prime factors.
+\begin{enumerate}
+\item[\textup{(E)}] If $c$ is even, then $c-1$ and $c+1$ are coprime odd prime powers.
+\item[\textup{(O)}] If $c$ is odd, then $c=2^{s+1}+\varepsilon$ with $\varepsilon=\pm1$, $s\ge 1$, and
+$Q=2^s+\varepsilon$ is an odd prime power greater than $1$. In this case $n=2^{s+2}Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(E) The factors $c-1$ and $c+1$ are odd and differ by $2$, hence coprime, and both exceed $1$ unless $c=2$,
+where $n=3$ has one prime factor. Two coprime integers greater than $1$ whose product has two prime factors are
+prime powers.
+
+(O) Here $n=4\cdot\frac{c-1}{2}\cdot\frac{c+1}{2}$ and the last two factors are consecutive, hence coprime.
+So $n=2^\alpha q^\beta$ with $q$ odd, and each of $2^{\alpha-2}$ and $q^\beta$ divides one of the two consecutive
+factors. They cannot divide the same one, since then the other would equal $1$, giving $c=3$ and $n=8$.
+Hence one factor is $2^s$ with $s=\alpha-2\geq 1$ (the factors are consecutive, so one of them is even) and the
+other is $Q=q^\beta=2^s\pm 1$. If $\frac{c-1}{2}=2^s$ then $c=2^{s+1}+1$ and $Q=2^s+1$; if $\frac{c+1}{2}=2^s$
+then $c=2^{s+1}-1$ and $Q=2^s-1$. In both cases $n=4\cdot 2^s Q$.
+\end{proof}
+
+Write $\T_m=m(m+1)/2$ for the $m$th triangular number.
+
+\begin{proposition}[Explicit spectral bases]\label{prop:bases}
+Let $n=c^2-1$ have exactly two distinct prime factors.
+\begin{enumerate}
+\item[\textup{(E)}] If $c$ is even, the spectral basis of $\Z_n$ is $\{\T_{c-1},\T_c\}$, with
+\[
+  \T_c=\tfrac{c}{2}(c+1)\equiv 1 \pmod{c-1},\qquad \T_{c-1}=\tfrac{c}{2}(c-1)\equiv 1\pmod{c+1}.
+\]
+\item[\textup{(O)}] If $c=2^{s+1}+\varepsilon$ and $Q=2^s+\varepsilon$ with $s\ge 2$, the spectral basis is
+\[
+  \bigl\{\,4^s,\; c^2-4^s\,\bigr\},\qquad c^2-4^s=(c-2^s)(c+2^s)=Q\,(3Q-2\varepsilon),
+\]
+where $4^s\equiv 1\pmod Q$ and $Q(3Q-2\varepsilon)\equiv 1 \pmod{2^{s+2}}$. Moreover $\gcd(Q,3Q-2\varepsilon)=1$.
+\item[\textup{(O$'$)}] The only case with $s=1$ is $c=5$, $n=24$, with spectral basis $\{9,16\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(E) Modulo $c-1$ we have $c\equiv 1$, so $\frac{c}{2}(c+1)\equiv \frac{c}{2}\cdot 2=c\equiv 1$; and
+$\frac c2(c+1)\equiv 0 \pmod{c+1}$. Modulo $c+1$ we have $c\equiv -1$, so
+$\frac c2(c-1)\equiv \frac c2\cdot(-2)=-c\equiv 1$. Both numbers lie strictly between $0$ and $n$, and their sum is
+$c^2=n+1$.
+
+(O) Since $2^s\equiv-\varepsilon \pmod Q$, we get $4^s=(2^s)^2\equiv 1\pmod Q$. Since $s\ge 2$ we have
+$2s\ge s+2$, so $4^s\equiv 0 \pmod{2^{s+2}}$. Also $0<4^s<n$. Hence $4^s$ is the basis element attached to $Q$ and
+$n+1-4^s=c^2-4^s$ is the one attached to $2^{s+2}$. Finally $c-2^s=2^s+\varepsilon=Q$ and
+$c+2^s=3\cdot 2^s+\varepsilon=3Q-2\varepsilon$, and $\gcd(Q,3Q-2\varepsilon)=\gcd(Q,2)=1$.
+
+(O$'$) For $s=1$: $\varepsilon=-1$ gives $c=3$, $n=8$, excluded; $\varepsilon=+1$ gives $c=5$, $n=24=8\cdot 3$,
+and $9\equiv 1 \pmod 8$, $16\equiv 1\pmod 3$.
+\end{proof}
+
+\begin{remark}
+Part (E) does not use that $c\pm1$ are prime powers: for every even $c$ the consecutive triangular numbers
+$\T_{c-1},\T_c$ are complementary idempotents modulo $c^2-1$, realizing
+$\Z_{c^2-1}\cong\Z_{c-1}\oplus\Z_{c+1}$. Both spectral coefficients equal $c/2$, which is the isotropy of
+``balanced'' numbers (products of prime powers $x$, $x+2$) in \cite{K1}; for twin primes $p,p+2$ the coefficient
+is $(p+1)/2$. Likewise part (O) only uses $\gcd(2,Q)=1$, so $4^s$ and $Q(3Q-2\varepsilon)$ are complementary
+idempotents modulo $2^{s+2}(2^s+\varepsilon)$ for all $s\ge 2$, prime power or not.
+For $\varepsilon=+1$ and $Q=q$ a Fermat prime this is the identity $(3q-2)q+(q-1)^2=(2q-1)^2$ of \cite{K2}.
+\end{remark}
+
+\begin{example}
+$c=6$: $n=35$, basis $\{15,21\}=\{\T_5,\T_6\}$.
+$c=7$ ($s=2$, $\varepsilon=-1$): $n=48$, basis $\{16,33\}$, $33=3\cdot 11$.
+$c=9$ ($s=2$, $\varepsilon=+1$): $n=80$, basis $\{16,65\}$, $65=5\cdot 13$.
+$c=17$ ($s=3$, $\varepsilon=+1$): $n=288$, basis $\{64,225\}$, $225=9\cdot 25$.
+$c=26$: $n=675=25\cdot 27$, basis $\{325,351\}$.
+\end{example}
+
+\section{The two classification theorems}
+
+\begin{lemma}\label{lem:pow2}
+\textup{(a)} If $2^s+1=t^2$ then $s=3$, $t=3$.
+\textup{(b)} If $2^s+1=u^k$ with $k\ge 3$ odd and $u>1$, there is no solution.
+\textup{(c)} If $2^s-1=u^k$ with $s\ge 2$, $k\ge 2$, then $u=1$, which is impossible.
+\end{lemma}
+\begin{proof}
+(a) $(t-1)(t+1)=2^s$, so $t-1$ and $t+1$ are powers of $2$ differing by $2$; hence $t-1=2$, $t+1=4$.
+
+(b) $u$ is odd and $2^s=u^k-1=(u-1)(u^{k-1}+\dots+u+1)$. The second factor is a sum of $k$ odd numbers with $k$
+odd, so it is odd, and it exceeds $1$. An odd number greater than $1$ does not divide $2^s$.
+
+(c) $u$ is odd. If $k$ is even, $u^k\equiv 1\pmod 4$ while $2^s-1\equiv 3\pmod 4$. If $k$ is odd,
+$2^s=u^k+1=(u+1)(u^{k-1}-u^{k-2}+\dots+1)$, and the second factor is again a sum of $k$ odd terms, hence odd; it
+must equal $1$, which forces $u=1$ and then $2^s=2$, contradicting $s\ge 2$.
+\end{proof}
+
+\begin{theorem}[Spectral Pythagorean triples, no primitivity assumed]\label{thm:A}
+Let $a,b,c$ be positive integers with $a^2+b^2=c^2$. Then $\{a^2,b^2\}$ is the spectral basis of
+$\Z_{c^2-1}$ if and only if $\{a,b\}=\{3,4\}$, $c=5$ or $\{a,b\}=\{8,15\}$, $c=17$. Equivalently, the only
+$n$ arising are
+\[
+  24=2^3\cdot 3:\ \ 3^2+4^2=5^2,\qquad\qquad 288=2^5\cdot 3^2:\ \ 15^2+8^2=17^2 .
+\]
+\end{theorem}
+\begin{proof}
+A two-element spectral basis means $n=c^2-1$ has exactly two prime factors, so
+Proposition~\ref{prop:bases} applies and tells us what $\{a^2,b^2\}$ must be.
+
+\emph{$c$ even.} Then $a^2b^2=\T_{c-1}\T_c=\bigl(\tfrac c2\bigr)^2(c^2-1)$, so $c^2-1$ would be a perfect square.
+But $(c-1)^2<c^2-1<c^2$. No solutions.
+
+\emph{$c$ odd, $s\ge 2$.} Then $Q(3Q-2\varepsilon)$ is a square with coprime factors, so $Q=2^s+\varepsilon$ is a
+square. For $\varepsilon=-1$ this is impossible by Lemma~\ref{lem:pow2}(c). For $\varepsilon=+1$,
+Lemma~\ref{lem:pow2}(a) gives $s=3$, so $Q=9$, $c=17$, $n=288$, and the basis is $\{64,225\}=\{8^2,15^2\}$.
+
+\emph{$c$ odd, $s=1$.} Then $c=5$, $n=24$ and the basis is $\{9,16\}=\{3^2,4^2\}$.
+\end{proof}
+
+\begin{remark}[Comparison with \cite{K2}]
+Theorem~1.11 of \cite{K2} is the same statement for \emph{primitive} triples; its proof uses
+$c\equiv 1\pmod 4$ and, in the powerful case, Mih\u{a}ilescu's theorem \cite{M} applied to
+$q^\beta-2^{\kappa+1}=1$. Here primitivity is a conclusion, and the only Diophantine input is
+Lemma~\ref{lem:pow2}(a): because the basis is known explicitly, one needs $2^s+1$ to be a \emph{square}, not
+merely a prime power, and that is a two-line factoring argument. The case $\varepsilon=-1$
+(the ``Mersenne'' side $c=2^{s+1}-1$, where $c\equiv 3 \pmod 4$) and the case of even $c$ can only arise from
+non-primitive triples, and both turn out to be empty.
+\end{remark}
+
+\begin{theorem}[Two-factor power spectral numbers next to a square]\label{thm:B}
+Let $n$ have exactly two distinct prime factors and suppose $n+1=c^2$ is a perfect square.
+Then $n$ is power spectral (every basis element is a prime or a perfect power) if and only if
+$n\in\{24,288\}$.
+\end{theorem}
+\begin{proof}
+\emph{$c$ odd, $s\ge 2$.} One basis element is $4^s$, a perfect power. The other is $Q(3Q-2\varepsilon)$ with
+$Q\ge 3$ and $3Q-2\varepsilon\ge 7$, so it is not prime. If it equals $w^k$ with $k$ prime, coprimality gives
+$Q=u^k$ with $u>1$. For $\varepsilon=-1$ this contradicts Lemma~\ref{lem:pow2}(c). For $\varepsilon=+1$,
+Lemma~\ref{lem:pow2}(b) excludes odd $k$, and for $k=2$ Lemma~\ref{lem:pow2}(a) gives $s=3$, $n=288$, where
+indeed $3Q-2=25$ is a square.
+
+\emph{$c$ odd, $s=1$.} $n=24$, basis $\{3^2,2^4\}$.
+
+\emph{$c$ even.} The basis is $\T_{c-1}=\frac c2(c-1)$ and $\T_c=\frac c2(c+1)$. Since $n$ has two prime
+factors, $c\ge 4$, so each is a product of two integers greater than $1$ and neither is prime. Suppose
+$\T_{c-1}=x^k$ and $\T_c=y^l$ with $k,l$ prime. If $k=l=2$ the product is a square, which is impossible as in
+Theorem~\ref{thm:A}. Otherwise one of the two triangular numbers $\binom{c}{2}$, $\binom{c+1}{2}$ is a perfect
+power with odd prime exponent. This contradicts the theorem that $\binom{m}{2}=x^l$ has no solution with
+$m\ge 3$, $l\ge 3$, due to Gy\H{o}ry \cite{G} and resting, for this case, on the result of
+Darmon and Merel \cite{DM} on $x^l+y^l=2z^l$.
+\end{proof}
+
+\begin{remark}
+In the even case the appeal to \cite{DM,G} is used only to exclude \emph{mixed} exponents. Unwinding it:
+$\gcd(\frac c2,c\mp 1)=1$, so one would need $c/2=r^k$ and $c-1=t^k$, i.e.\ $t^k+1=2r^k$, or the analogous
+equation with $c+1$. For instance $c=26$, where $c-1=25$ and $c+1=27$ are both perfect powers (the Pillai pair $3^3-5^2=2$
+discussed in \cite{K1}), gives $n=25\cdot 27$ with basis $\{325,351\}$, neither a power.
+\end{remark}
+
+\begin{corollary}[Relation to Beal]\label{cor:beal}
+For two-factor $n$ with $n+1$ a square, the only spectral relations among perfect powers are
+\[
+  3^2+2^4=5^2,\qquad 15^2+2^6=17^2 .
+\]
+Both have an exponent equal to $2$, so neither bears on Beal's conjecture, which concerns
+$A^x+B^y=C^z$ with $x,y,z\ge 3$ and $\gcd(A,B,C)=1$. A two-factor power spectral $n$ whose basis
+$\{A^x,B^y\}$ has $x,y\ge 3$, $\gcd(A,B)=1$ and $n+1=C^z$ with $z\ge 3$ would be a Beal counterexample;
+the search of Section~\ref{sec:search} finds no power spectral $n$ at all, of index at most $6$, whose spectral
+sum is a cube or higher power up to $10^{18}$. Note that coprimality of the basis elements is not automatic:
+$\Z_{15}$ has basis $\{6,10\}$.
+\end{corollary}
+
+\section{Idempotent Pythagorean triples: three Pell families}\label{sec:families}
+
+Dropping the condition that $c^2-1$ has two prime factors leaves condition~\eqref{eq:crit},
+$(c^2-1)\mid (ab)^2$. Then $a^2$ and $b^2$ are still complementary idempotents modulo $n=c^2-1$; each is the
+sum of a subset of the spectral basis, and $\Z_n\cong\Z_{n_1}\oplus\Z_{n_2}$ for a coprime factorization
+$n=n_1n_2$ with $n_1\mid a^2$ and $n_2\mid b^2$.
+
+\begin{theorem}\label{thm:families}
+Each of the following is an infinite family of primitive idempotent Pythagorean triples.
+\begin{enumerate}
+\item[\textup{(I)}] \textbf{Consecutive legs}, $|a-b|=1$. Here $n=c^2-1=2ab$.
+With $a<b=a+1$ these are the solutions of $(2a+1)^2-2c^2=-1$:
+\[
+(3,4,5),\ (20,21,29),\ (119,120,169),\ (696,697,985),\ \dots,\qquad c_{j+1}=6c_j-c_{j-1}.
+\]
+\item[\textup{(II)}] $c=2b+1$ with $4\mid b$. Here $a^2=(b+1)(3b+1)$ and $n=4b(b+1)$.
+These are the solutions of $X^2-3a^2=1$ with $X=3b+2$, i.e.\ $X+a\sqrt3=(2+\sqrt3)^{j}$ with $j\ge 3$ odd:
+\[
+(15,8,17),\ (209,120,241),\ (2911,1680,3361),\ \dots,\qquad b_{j+1}=14b_j-b_{j-1}+8 .
+\]
+\item[\textup{(III)}] $c=2a-1$ with $a\equiv 3 \pmod 4$. Here $b^2=(a-1)(3a-1)$ and $n=4a(a-1)$.
+These are the solutions of $X^2-3b^2=1$ with $X=3a-2$, i.e.\ $X+b\sqrt3=(2+\sqrt3)^{j}$ with $j\equiv 2\pmod 4$:
+\[
+(3,4,5),\ (451,780,901),\ (87363,151316,174725),\ \dots
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(I) If $b=a+1$ then $c^2-1=2a^2+2a=2ab$, and $2ab\mid a^2b^2$ because $ab=a(a+1)$ is even. The equation
+$a^2+(a+1)^2=c^2$ is $(2a+1)^2-2c^2=-1$, which has infinitely many solutions.
+
+(II) If $c=2b+1$ then $a^2=c^2-b^2=(b+1)(3b+1)$ and $c^2-1=4b(b+1)$, so
+$a^2b^2/(c^2-1)=b(3b+1)/4$, an integer exactly when $b\equiv 0$ or $1\pmod 4$. Multiplying
+$a^2=3b^2+4b+1$ by $3$ gives $(3b+2)^2-3a^2=1$. The solutions of $X^2-3Y^2=1$ are
+$X_j+Y_j\sqrt 3=(2+\sqrt 3)^j$, and $X_j\equiv 2\pmod 3$ exactly for odd $j$ (as $X_{j+1}=2X_j+3Y_j$ and $X_0=1$).
+The odd-indexed $X$ satisfy $X'=14X-X''$, hence $b'=14b-b''+8$ starting from $b=0,8$; by induction every such
+$b$ is divisible by $8$. The triple is primitive since $\gcd(b,2b+1)=1$.
+
+(III) If $c=2a-1$ then $b^2=(a-1)(3a-1)$, $c^2-1=4a(a-1)$ and
+$a^2b^2/(c^2-1)=a(3a-1)/4$, an integer exactly when $a\equiv 0$ or $3\pmod 4$. Now
+$(3a-2)^2-3b^2=1$, and $X_j\equiv 1\pmod 3$ exactly for even $j$. The even-indexed values $a=(X+2)/3$ are
+$1,3,33,451,6273,\dots$ with $a'=14a-a''-8$, so modulo $4$ they alternate $1,3,1,3,\dots$; the admissible ones
+are those with $j\equiv 2\pmod 4$.
+\end{proof}
+
+\begin{remark}[Shape of the families]
+The three defining relations are $a-b=\pm1$, $c-2b=1$ and $2a-c=1$: the triangle is one unit away from being
+isosceles (I) or from being half of an equilateral triangle (II, III). In terms of the standard parameters
+$a=u^2-v^2$, $b=2uv$, $c=u^2+v^2$ they read
+$(u-v)^2-2v^2=\pm1$, $(u-2v)^2-3v^2=1$ and $u^2-3v^2=1$.
+The remaining sign choices $c-2a=1$ and $2b-c=1$ lead to $u^2-3v^2=-1$ and $(u-2v)^2-3v^2=-1$, which have no
+solutions. Families II and III are the two halves of the single Pell equation $x^2-3y^2=1$, and
+$(3,4,5)$ lies in both I and III.
+
+The coprime splittings $n=n_1n_2$ are: (I) $2a\cdot(a+1)$ for $a$ even, $a\cdot 2(a+1)$ for $a$ odd;
+(II) $4b\cdot(b+1)$; (III) $a\cdot 4(a-1)$.
+\end{remark}
+
+\begin{proposition}[Computation]\label{prop:search}
+There are exactly $21$ idempotent Pythagorean triples with $c\le 10^9$, counting primitive and non-primitive
+triples. All are primitive, and all belong to families \textup{I--III}
+(Table~\ref{tab:triples}). Only the first two have $c^2-1$ with two prime factors.
+\end{proposition}
+
+\begin{question}
+Is every idempotent Pythagorean triple in one of the families \textup{I--III}? In particular, is every idempotent
+triple primitive?
+\end{question}
+
+{\small
+\begin{longtable}{rrrcl}
+\caption{All Pythagorean triples with $c\le 10^9$ for which $a^2,b^2$ are complementary idempotents modulo
+$n=c^2-1$ ($a$ is the odd leg).}\label{tab:triples}\\
+\toprule
+$a$ & $b$ & $c$ & family & $n=c^2-1$\\
+\midrule
+\endfirsthead
+\toprule
+$a$ & $b$ & $c$ & family & $n=c^2-1$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{table_idempotent_triples.tex}
+\end{longtable}
+}
+
+\section{Searches beyond two factors}\label{sec:search}
+
+For general $n$ the spectral sum is $\idx(n)\,n+1$. Two exhaustive searches were run; the programs are in the
+\texttt{code} directory of the repository.
+
+\subsection{Spectral sum a perfect square}
+For every $c\le 10^7$ and every $k\le 8$ dividing $c^2-1$, the number $n=(c^2-1)/k$ was tested: it qualifies if
+its spectral basis sums to $kn+1=c^2$ (so $\idx(n)=k$) and consists of primes or perfect powers. The complete
+output is
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $\idx$ & $c$ & spectral basis\\
+\midrule
+$24=2^3\cdot 3$ & 1 & 5 & $3^2,\ 4^2$\\
+$288=2^5\cdot 3^2$ & 1 & 17 & $15^2,\ 8^2$\\
+$2400=2^5\cdot 3\cdot 5^2$ & 1 & 49 & $15^2,\ 40^2,\ 24^2$\\
+$9408=2^6\cdot 3\cdot 7^2$ & 1 & 97 & $63^2,\ 56^2,\ 48^2$\\
+$4704=2^5\cdot 3\cdot 7^2$ & 2 & 97 & $63^2,\ 56^2,\ 48^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are precisely the five numbers of Table~1 of \cite{K2}, now known to be the only ones with
+$n\le 10^{14}/\idx(n)$ and $\idx(n)\le 8$. In every case all basis elements are squares, so the three-factor
+examples are Pythagorean quadruples,
+\[
+  15^2+24^2+40^2=49^2,\qquad 48^2+56^2+63^2=97^2,
+\]
+and $4704$, $9408$ are isospectral in the sense of \cite{K1}.
+No example with a prime basis element, or with four or more prime factors, occurs in this range
+(cf.\ Remark~1.8 of \cite{K2}).
+
+\subsection{Spectral sum a higher power}
+For every prime $z\ge 3$, every $c$ with $c^z\le 10^{18}$ and every $k\le 6$ dividing $c^z-1$, the number
+$n=(c^z-1)/k$ was tested in the same way. There are no power spectral $n$ in this range whose spectral sum is a
+perfect power with exponent at least $3$.
+
+\section{Lean formalization}\label{sec:lean}
+
+The directory \texttt{lean} contains \texttt{SpectralSquare.lean}, a Lean~4 file that uses only the core library
+(no Mathlib). It compiles without errors and without \texttt{sorry} under Lean~4.36.0, and its theorems depend
+only on the standard axioms. It contains machine-checked proofs of:
+\begin{itemize}
+\item Lemma~\ref{lem:idem} and the first part of Corollary~\ref{cor:crit}
+  (\texttt{idem\_left}, \texttt{idem\_right}, \texttt{pythagorean\_criterion});
+\item Proposition~\ref{prop:bases}: the residues and the sum of the pairs $\{\T_{c-1},\T_c\}$
+  (\texttt{tri\_*}) and $\{t^2,\,c^2-t^2\}$ for $c=2t\pm1$ and any $t$ divisible by $4$
+  (\texttt{plus\_*}, \texttt{minus\_*});
+\item Lemma~\ref{lem:pow2}(a) (\texttt{two\_pow\_add\_one\_sq}) and the fact that coprime factors of a square are
+  squares (\texttt{coprime\_mul\_sq});
+\item the three cases in the proof of Theorem~\ref{thm:A}
+  (\texttt{even\_case\_impossible}, \texttt{plus\_case}, \texttt{minus\_case});
+\item the divisibility $(c^2-1)\mid(ab)^2$ for the families of Theorem~\ref{thm:families}
+  (\texttt{family\_I}, \texttt{family\_II}, \texttt{family\_III}).
+\end{itemize}
+Not formalized: the definition of the spectral basis through the prime factorization and its uniqueness,
+Lemma~\ref{lem:shape}, the parts of Theorem~\ref{thm:B} that go beyond squares, the infinitude of the families, and
+the computational statements. So the file verifies every computation and Diophantine step in the proof of
+Theorem~\ref{thm:A}, but not yet the theorem as a single statement about prime factorizations; that last step is
+best done with Mathlib (\texttt{Nat.primeFactors}, \texttt{ZMod}). No deep theorem is needed for it, which is
+the practical reason for avoiding Mih\u{a}ilescu's theorem here.
+
+\section*{Statement on the use of AI}
+The proofs, computations and text of these notes were produced by Claude (Anthropic) in conversation with
+Walter A. Kehowski on 20 December 2026, starting from the results and definitions of \cite{K1,K2}.
+The computational claims are reproducible from the code in the repository. The proofs have not been
+independently refereed.
+
+\begin{thebibliography}{9}
+\bibitem{DM} H.~Darmon and L.~Merel, \emph{Winding quotients and some variants of Fermat's Last Theorem},
+J.~reine angew.\ Math.\ \textbf{490} (1997), 81--100.
+\bibitem{G} K.~Gy\H{o}ry, \emph{On the diophantine equation $\binom{n}{k}=x^l$}, Acta Arith.\ \textbf{80} (1997),
+289--295.
+\bibitem{K1} W.~A.~Kehowski, \emph{Power-spectral Numbers}, viXra:2409.0031.
+\bibitem{K2} W.~A.~Kehowski, \emph{Power Spectral Pythagorean Numbers}, viXra:2601.0133v2 (2026).
+\bibitem{M} P.~Mih\u{a}ilescu, \emph{Primary cyclotomic units and a proof of Catalan's conjecture},
+J.~reine angew.\ Math.\ \textbf{572} (2004), 167--195.
+\end{thebibliography}
+
+\end{document}

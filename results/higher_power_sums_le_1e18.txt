@@ -1,0 +1,17 @@
+exponent 3 done: c < 1000001
+exponent 5 done: c < 3982
+exponent 7 done: c < 373
+exponent 11 done: c < 44
+exponent 13 done: c < 25
+exponent 17 done: c < 12
+exponent 19 done: c < 9
+exponent 23 done: c < 7
+exponent 29 done: c < 5
+exponent 31 done: c < 4
+exponent 37 done: c < 4
+exponent 41 done: c < 3
+exponent 43 done: c < 3
+exponent 47 done: c < 3
+exponent 53 done: c < 3
+exponent 59 done: c < 3
+candidates tested: 2155750
