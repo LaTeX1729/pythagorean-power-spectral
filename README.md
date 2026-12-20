@@ -62,3 +62,9 @@ Proved: the idempotent criterion, the residues and sums of the explicit bases, `
 for the three families. Not formalized: the definition and uniqueness of the spectral basis via prime
 factorization, the reduction "two prime factors ⇒ c even or c = 2^(s+1) ± 1", and the statements that
 rely on cited theorems or on computation. See the header of the file.
+
+## License
+
+The contents of this repository are licensed under the
+[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+See `LICENSE`.
